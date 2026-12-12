@@ -87,6 +87,7 @@ main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
   object-fit: cover; object-position: center 30%;
   border: 4px solid #fff; background: #fff;
 }
+.nowrap { white-space: nowrap; }
 .hero h1 { font-size: 2.7rem; font-weight: 700; line-height: 1.12; color: var(--heading); letter-spacing: -0.03em; }
 .role { color: var(--muted); font-size: 1.06rem; margin-top: 8px; font-weight: 500; }
 .role strong { color: var(--v2); font-weight: 600; }
@@ -237,7 +238,7 @@ footer {
   .photo-ring { margin: 0 auto; width: 180px; height: 180px; }
   .bio { margin-left: auto; margin-right: auto; }
   .profiles { justify-content: center; }
-  .hero h1 { font-size: 2.15rem; }
+  .hero h1 { font-size: clamp(1.7rem, 8.4vw, 2.15rem); }
   .nav-links { display: none; }
   section { padding: 28px 22px; margin: 16px 0; }
 }
