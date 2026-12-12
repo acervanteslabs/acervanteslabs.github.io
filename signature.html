@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Firma de correo · Ander Cervantes-Benítez</title>
+  <style>
+    body {
+      font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+      background: #f3f5f4; color: #1c1a22; margin: 0; padding: 48px 20px;
+      display: flex; justify-content: center;
+    }
+    .wrap { max-width: 560px; width: 100%; }
+    h1 { font-size: 1.4rem; margin: 0 0 6px; }
+    p.help { color: #4f545b; margin: 0 0 24px; line-height: 1.6; }
+    .box {
+      background: #fff; border: 1px solid #e4e7e3; border-radius: 16px;
+      padding: 24px; margin-bottom: 18px;
+    }
+    button {
+      font: inherit; font-weight: 600; cursor: pointer;
+      background: #111; color: #fff; border: 0; border-radius: 999px;
+      padding: 12px 22px;
+    }
+    button:hover { background: #3b528b; }
+    #msg { margin-left: 12px; color: #21918c; font-weight: 600; }
+    ol { color: #4f545b; line-height: 1.7; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Firma de correo</h1>
+    <p class="help">Pulsa el botón para copiar la firma (el icono ya va enlazado a tu web) y pégala en Gmail.</p>
+
+    <div class="box" id="signature"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:0 8px 0 0;vertical-align:middle;"><a href="https://acervanteslabs.github.io" target="_blank" style="text-decoration:none;"><img src="https://acervanteslabs.github.io/signature-icon-small.png" width="28" height="28" alt="GitHub" style="display:block;border:0;width:28px;height:28px;"></a></td><td style="vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:13px;"><a href="https://acervanteslabs.github.io" target="_blank" style="color:#2a6f8e;text-decoration:none;">acervanteslabs.github.io</a></td></tr></table></div>
+
+    <button id="copy">Copiar firma</button><span id="msg"></span>
+
+    <ol>
+      <li>En Gmail: rueda ⚙️ → <b>Ver todos los ajustes</b> → pestaña <b>General</b> → <b>Firma</b>.</li>
+      <li>Haz clic dentro del cuadro de tu firma, donde quieras el icono, y pega con <b>Ctrl+V</b> (en Mac, <b>Cmd+V</b>).</li>
+      <li>Baja al final de la página y pulsa <b>Guardar cambios</b>.</li>
+    </ol>
+  </div>
+
+  <script>
+    const box = document.getElementById("signature");
+    const msg = document.getElementById("msg");
+    document.getElementById("copy").addEventListener("click", async () => {
+      const html = box.innerHTML;
+      try {
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob(["https://acervanteslabs.github.io"], { type: "text/plain" })
+        })]);
+        msg.textContent = "¡Copiada! Ahora pégala en Gmail.";
+      } catch (e) {
+        // Fallback: select the signature so it can be copied with Ctrl+C
+        const range = document.createRange();
+        range.selectNodeContents(box);
+        const sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(range);
+        const ok = document.execCommand("copy");
+        msg.textContent = ok ? "¡Copiada! Ahora pégala en Gmail." : "Pulsa Ctrl+C para copiarla.";
+      }
+    });
+  </script>
+</body>
+</html>
