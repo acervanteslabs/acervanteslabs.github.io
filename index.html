@@ -190,6 +190,7 @@
       background: rgba(33, 145, 140, 0.12); color: #17696a;
     }
     .tag.type { background: rgba(17, 17, 17, 0.06); color: var(--v1); }
+    a.tag.type:hover { color: var(--v1); background: rgba(17, 17, 17, 0.12); }
     a.tag:hover { color: #17696a; text-decoration: none; background: rgba(33, 145, 140, 0.2); }
     .pub-status { color: var(--muted); font-style: italic; padding: 14px 0; }
     .all-pubs { margin-top: 18px; font-size: 0.95rem; }
@@ -324,6 +325,11 @@
     /* ============ SETTINGS ============ */
     const ORCID_ID = "0009-0004-7613-4467";  // ORCID iD
     const MAX_PUBLICATIONS = 10;             // how many recent works to show
+    // PubMed pages for the "Article" label, keyed by DOI (lowercase).
+    // Works whose ORCID record already includes a PMID are linked automatically.
+    const PUBMED_LINKS = {
+      "10.33393/aop.2026.3894": "https://pubmed.ncbi.nlm.nih.gov/43116117/"
+    };
     /* ================================== */
 
     const orcidUrl = "https://orcid.org/" + ORCID_ID;
@@ -349,6 +355,20 @@
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c =>
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function cleanDoi(summary) {
+      const ids = summary["external-ids"]?.["external-id"] || [];
+      const doi = ids.find(x => x["external-id-type"] === "doi");
+      return doi ? doi["external-id-value"].replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").trim().toLowerCase() : "";
+    }
+
+    function pubmedLink(summary) {
+      const doi = cleanDoi(summary);
+      if (doi && PUBMED_LINKS[doi]) return PUBMED_LINKS[doi];
+      const ids = summary["external-ids"]?.["external-id"] || [];
+      const pmid = ids.find(x => x["external-id-type"] === "pmid");
+      return pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + pmid["external-id-value"].trim() + "/" : "";
     }
 
     function workLink(summary) {
@@ -383,7 +403,8 @@
             type: TYPE_LABELS[s.type] || "",
             year: d.year?.value || "",
             month: d.month?.value || "00",
-            link: workLink(s)
+            link: workLink(s),
+            pubmed: pubmedLink(s)
           };
         })
         .sort((a, b) => (b.year + b.month).localeCompare(a.year + a.month))
@@ -405,7 +426,9 @@
             <div class="pub-title">${esc(w.title)}</div>
             ${w.venue ? `<div class="pub-venue">${esc(w.venue)}</div>` : ""}
             <div class="pub-links">
-              ${w.type ? `<span class="tag type">${esc(w.type)}</span>` : ""}
+              ${w.type ? (w.pubmed
+                ? `<a class="tag type" href="${esc(w.pubmed)}" target="_blank" rel="noopener" title="View on PubMed">${esc(w.type)}</a>`
+                : `<span class="tag type">${esc(w.type)}</span>`) : ""}
               ${w.link ? `<a class="tag" href="${esc(w.link.url)}" target="_blank" rel="noopener">${w.link.label}</a>` : ""}
             </div>
           </div>`;
