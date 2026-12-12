@@ -31,9 +31,9 @@
 <body>
   <div class="wrap">
     <h1>Firma de correo</h1>
-    <p class="help">Pulsa el botón para copiar la firma (el icono ya va enlazado a tu web) y pégala en Gmail.</p>
+    <p class="help">Pulsa el botón para copiar la firma y pégala en Gmail. El icono de GitHub lleva a tu web y el de ORCID a tu perfil.</p>
 
-    <div class="box" id="signature"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:0 8px 0 0;vertical-align:middle;"><a href="https://acervanteslabs.github.io" target="_blank" style="text-decoration:none;"><img src="https://acervanteslabs.github.io/signature-icon-small.png" width="28" height="28" alt="GitHub" style="display:block;border:0;width:28px;height:28px;"></a></td><td style="vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:13px;"><a href="https://acervanteslabs.github.io" target="_blank" style="color:#2a6f8e;text-decoration:none;">acervanteslabs.github.io</a></td></tr></table></div>
+    <div class="box" id="signature"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td style="padding:0 10px 0 0;vertical-align:middle;"><a href="https://acervanteslabs.github.io" target="_blank" title="Personal website" style="text-decoration:none;"><img src="https://acervanteslabs.github.io/signature-icon-small.png" width="28" height="28" alt="Website" style="display:block;border:0;width:28px;height:28px;"></a></td><td style="vertical-align:middle;"><a href="https://orcid.org/0009-0004-7613-4467" target="_blank" title="ORCID" style="text-decoration:none;"><img src="https://acervanteslabs.github.io/signature-orcid-small.png" width="28" height="28" alt="ORCID" style="display:block;border:0;width:28px;height:28px;"></a></td></tr></table></div>
 
     <button id="copy">Copiar firma</button><span id="msg"></span>
 
@@ -52,7 +52,7 @@
       try {
         await navigator.clipboard.write([new ClipboardItem({
           "text/html": new Blob([html], { type: "text/html" }),
-          "text/plain": new Blob(["https://acervanteslabs.github.io"], { type: "text/plain" })
+          "text/plain": new Blob(["https://acervanteslabs.github.io · https://orcid.org/0009-0004-7613-4467"], { type: "text/plain" })
         })]);
         msg.textContent = "¡Copiada! Ahora pégala en Gmail.";
       } catch (e) {
