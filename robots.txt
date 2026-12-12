@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://acervanteslabs.github.io/sitemap.xml
