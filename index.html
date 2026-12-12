@@ -17,7 +17,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
 
   <style>
-    /* Viridis-based palette (purple replaced by black): #111111 #3b528b #21918c #5ec962 #fde725 */
+    /* Viridis-based palette (purple replaced by black): #111111 #3b528b #21918c #5ec962 #fde725
+       Look: light "atmospheric glass" — frosted translucent panels over a soft gradient canvas */
     :root {
       --v1: #111111;
       --v2: #3b528b;
@@ -25,66 +26,88 @@
       --v4: #5ec962;
       --v5: #fde725;
       --viridis: linear-gradient(90deg, #111111, #3b528b, #21918c, #5ec962, #fde725);
-      --bg: #fafbf9;
-      --surface: #ffffff;
       --text: #1c1a22;
-      --muted: #5b5f66;
-      --line: #e4e7e3;
+      --muted: #4f545b;
       --accent: #2a6f8e;
       --heading: #111111;
+      /* glass */
+      --glass: rgba(255, 255, 255, 0.46);
+      --glass-strong: rgba(255, 255, 255, 0.58);
+      --glass-edge: rgba(255, 255, 255, 0.85);
+      --glass-line: rgba(17, 17, 17, 0.08);
+      --glass-shadow: 0 8px 32px rgba(17, 24, 39, 0.07);
+      --blur: blur(20px) saturate(140%);
+      --r-lg: 16px;
+      --r-xl: 24px;
       --font: "Aptos", "Albert Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
-      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       font-size: 16.5px;
-    }
-    body::before {
-      content: ""; display: block; height: 5px; background: var(--viridis);
+      min-height: 100vh;
+      background-color: #f3f5f4;
+      background-image:
+        radial-gradient(42rem 32rem at 8% -5%, rgba(59, 82, 139, 0.30), transparent 70%),
+        radial-gradient(38rem 30rem at 98% 12%, rgba(33, 145, 140, 0.28), transparent 70%),
+        radial-gradient(40rem 34rem at 85% 95%, rgba(94, 201, 98, 0.24), transparent 70%),
+        radial-gradient(30rem 26rem at 10% 85%, rgba(253, 231, 37, 0.20), transparent 70%);
+      background-attachment: fixed;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { color: var(--v3); text-decoration: underline; }
 
+    /* Glass surface */
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-edge);
+      box-shadow: var(--glass-shadow), inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
     /* Navigation */
     nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(250, 251, 249, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
+      position: sticky; top: 12px; z-index: 10;
+      max-width: 980px; margin: 12px auto 0; padding: 0 24px;
     }
     .nav-inner {
-      max-width: 980px; margin: 0 auto; padding: 14px 24px;
+      padding: 12px 22px; border-radius: var(--r-xl);
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
     }
-    .brand { font-weight: 700; font-size: 1.12rem; color: var(--heading); letter-spacing: -0.01em; }
+    .brand { font-weight: 700; font-size: 1.08rem; color: var(--heading); letter-spacing: -0.01em; }
     .brand:hover { color: var(--heading); text-decoration: none; }
-    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); font-size: 0.93rem; font-weight: 500; }
-    .nav-links a:hover { color: var(--v3); text-decoration: none; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted); font-size: 0.92rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 999px; transition: background .15s, color .15s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.7); text-decoration: none; }
 
     main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
     /* Hero / profile */
     .hero {
       display: grid; grid-template-columns: 230px 1fr; gap: 52px;
-      align-items: center; padding: 72px 0 56px;
+      align-items: center; padding: 44px 48px; margin-top: 40px;
+      border-radius: var(--r-xl);
+      background: var(--glass-strong);
     }
     .photo-ring {
       width: 230px; height: 230px; border-radius: 50%; padding: 5px;
       background: #b9bcc0;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
     }
     .photo {
       display: block; width: 100%; height: 100%; border-radius: 50%;
       object-fit: cover; object-position: center 30%;
-      border: 4px solid var(--surface); background: var(--surface);
+      border: 4px solid #fff; background: #fff;
     }
-    .hero h1 { font-size: 2.7rem; font-weight: 700; line-height: 1.12; color: var(--heading); letter-spacing: -0.02em; }
-    .role { color: var(--muted); font-size: 1.06rem; margin-top: 8px; }
+    .hero h1 { font-size: 2.7rem; font-weight: 700; line-height: 1.12; color: var(--heading); letter-spacing: -0.03em; }
+    .role { color: var(--muted); font-size: 1.06rem; margin-top: 8px; font-weight: 500; }
     .role strong { color: var(--v2); font-weight: 600; }
     .bio { margin-top: 18px; max-width: 58ch; }
 
@@ -93,40 +116,53 @@
     .profile-btn {
       display: inline-flex; align-items: center; justify-content: center;
       width: 48px; height: 48px; border-radius: 50%;
-      border: 1px solid var(--line); background: var(--surface);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--glass-edge);
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.06), inset 1px 1px 0 #fff;
       color: var(--text);
-      transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+      transition: transform .15s, background .15s, box-shadow .15s;
     }
-    .profile-btn:hover { text-decoration: none; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .profile-btn:hover { text-decoration: none; transform: translateY(-2px); background: rgba(255, 255, 255, 0.9); box-shadow: 0 6px 18px rgba(17, 24, 39, 0.1), inset 1px 1px 0 #fff; }
     .profile-btn i { font-size: 1.45rem; }
     .profile-btn.orcid i { color: #4cae4f; }
-    .profile-btn.orcid:hover { border-color: var(--v4); }
     .profile-btn.scholar i { color: var(--v2); }
-    .profile-btn.scholar:hover { border-color: var(--v2); }
     .profile-btn.rg i { color: var(--v3); }
-    .profile-btn.rg:hover { border-color: var(--v3); }
     .profile-btn.linkedin i { color: var(--v1); font-size: 1.3rem; }
-    .profile-btn.linkedin:hover { border-color: var(--v1); }
 
-    /* Sections */
-    section { padding: 52px 0; border-top: 1px solid var(--line); }
+    /* Sections as glass panels */
+    section {
+      margin: 24px 0; padding: 36px 40px;
+      border-radius: var(--r-xl);
+      scroll-margin-top: 96px;
+    }
     section h2 {
-      font-size: 1.65rem; font-weight: 700; margin-bottom: 24px; color: var(--heading);
-      letter-spacing: -0.015em;
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 22px; color: var(--heading);
+      letter-spacing: -0.02em;
     }
     section h2::after {
       content: ""; display: block; width: 56px; height: 4px; border-radius: 2px;
       margin-top: 10px; background: var(--viridis);
     }
-    .lead { color: var(--muted); margin-bottom: 24px; text-align: justify; hyphens: auto; }
+    .lead {
+      color: var(--muted); margin-bottom: 24px;
+      text-align: justify; text-justify: inter-word;
+      -webkit-hyphens: manual; hyphens: manual;
+    }
 
     /* Research cards */
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-top: 4px solid var(--c, var(--v3));
-      border-radius: 12px; padding: 22px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--glass-edge);
+      box-shadow: 0 2px 12px rgba(17, 24, 39, 0.04), inset 1px 1px 0 #fff;
+      border-radius: var(--r-lg); padding: 22px;
+      position: relative; overflow: hidden;
+      transition: background .15s, transform .15s;
     }
+    .card::before {
+      content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--c, var(--v3));
+    }
+    .card:hover { background: rgba(255, 255, 255, 0.8); transform: translateY(-2px); }
     .card:nth-child(1) { --c: var(--v1); }
     .card:nth-child(2) { --c: var(--v3); }
     .card:nth-child(3) { --c: var(--v4); }
@@ -139,31 +175,24 @@
     /* Publications */
     .pub-source { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; margin-bottom: 8px; }
     .pub-source i { color: #4cae4f; font-size: 1.1rem; }
-    .pub-year { font-size: 1.1rem; font-weight: 700; color: var(--v2); margin: 26px 0 8px; }
-    .pub { padding: 14px 0 14px 16px; border-left: 3px solid var(--line); margin-bottom: 4px; }
-    .pub:hover { border-left-color: var(--v3); }
+    .pub-year { font-size: 0.8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--v2); margin: 24px 0 8px; }
+    .pub {
+      padding: 14px 16px; margin-bottom: 8px; border-radius: 12px;
+      border-left: 3px solid transparent; transition: background .15s, border-color .15s;
+    }
+    .pub:hover { background: rgba(255, 255, 255, 0.6); border-left-color: var(--v3); }
     .pub-title { font-weight: 600; }
     .pub-venue { font-style: italic; font-size: 0.95rem; color: var(--muted); }
     .pub-links { margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
     .tag {
-      font-size: 0.78rem; font-weight: 600; letter-spacing: .02em;
-      padding: 3px 10px; border-radius: 6px;
-      background: #e2f2f1; color: #17696a;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: .04em;
+      padding: 3px 11px; border-radius: 999px;
+      background: rgba(33, 145, 140, 0.12); color: #17696a;
     }
-    .tag.type { background: #eeeeee; color: var(--v1); }
-    a.tag:hover { color: #17696a; text-decoration: none; filter: brightness(.95); }
+    .tag.type { background: rgba(17, 17, 17, 0.06); color: var(--v1); }
+    a.tag:hover { color: #17696a; text-decoration: none; background: rgba(33, 145, 140, 0.2); }
     .pub-status { color: var(--muted); font-style: italic; padding: 14px 0; }
-    .all-pubs { margin-top: 22px; font-size: 0.95rem; }
-
-    /* Timeline */
-    .timeline { list-style: none; }
-    .timeline li {
-      display: grid; grid-template-columns: 130px 1fr; gap: 20px;
-      padding: 12px 0;
-    }
-    .timeline .when { color: var(--v2); font-weight: 500; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-    .timeline .what strong { display: block; }
-    .timeline .what span { color: var(--muted); font-size: 0.95rem; }
+    .all-pubs { margin-top: 18px; font-size: 0.95rem; }
 
     /* Contact */
     .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
@@ -171,27 +200,28 @@
     .contact-item i { color: var(--v3); margin-top: 5px; width: 18px; text-align: center; }
 
     footer {
-      max-width: 980px; margin: 0 auto; padding: 32px 24px 48px;
-      color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line);
+      max-width: 980px; margin: 8px auto 0; padding: 20px 24px 40px;
+      color: var(--muted); font-size: 0.85rem;
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
 
     @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; text-align: center; gap: 24px; padding: 48px 0 40px; }
+      nav { padding: 0 12px; }
+      main { padding: 0 12px; }
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 24px; padding: 36px 22px; margin-top: 20px; }
       .photo-ring { margin: 0 auto; width: 180px; height: 180px; }
       .bio { margin-left: auto; margin-right: auto; }
       .profiles { justify-content: center; }
       .hero h1 { font-size: 2.15rem; }
       .nav-links { display: none; }
-      .timeline li { grid-template-columns: 1fr; gap: 2px; }
-      section h2::after { margin-left: 0; }
+      section { padding: 28px 22px; margin: 16px 0; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <div class="nav-inner">
+    <div class="nav-inner glass">
       <a href="#" class="brand">Ander Cervantes-Benítez</a>
       <div class="nav-links">
         <a href="#research">Research</a>
@@ -203,7 +233,7 @@
 
   <main>
     <!-- ===== PROFILE ===== -->
-    <header class="hero">
+    <header class="hero glass">
       <!-- Profile photo: foto.jpg in the same folder -->
       <div class="photo-ring">
         <img class="photo" src="foto.jpg" alt="Photo of Ander Cervantes-Benítez">
@@ -213,7 +243,7 @@
         <p class="role"><strong>Lecturer &amp; Researcher</strong> · Department of Physiotherapy · University of Deusto</p>
         <p class="bio">
           I am a full-time lecturer and researcher in the Department of Physiotherapy at the Faculty of Health Sciences,
-          University of Deusto, and a member of the <strong>Deusto Physical TherapIker</strong> research team.
+          University of Deusto, and a member of the <a href="https://portalinvestigacion.deusto.es/grupos/62975/detalle" target="_blank" rel="noopener"><strong>Deusto Physical TherapIker</strong></a> research team.
         </p>
 
         <div class="profiles">
@@ -234,7 +264,7 @@
     </header>
 
     <!-- ===== RESEARCH ===== -->
-    <section id="research">
+    <section id="research" class="glass">
       <h2>Research interests</h2>
       <p class="lead">My research focuses on chronic neck pain and on how the brain processes pain, using neuroimaging and neurophysiological techniques to better understand this condition and to inform physiotherapy treatment.</p>
       <div class="cards">
@@ -252,7 +282,7 @@
     </section>
 
     <!-- ===== PUBLICATIONS (loaded automatically from ORCID) ===== -->
-    <section id="publications">
+    <section id="publications" class="glass">
       <h2>Latest publications</h2>
       <p class="pub-source"><i class="ai ai-orcid"></i> Updated automatically from my ORCID record</p>
       <div id="pub-list">
@@ -266,7 +296,7 @@
     </section>
 
     <!-- ===== CONTACT ===== -->
-    <section id="contact">
+    <section id="contact" class="glass">
       <h2>Contact</h2>
       <div class="contact-grid">
         <div class="contact-item">
