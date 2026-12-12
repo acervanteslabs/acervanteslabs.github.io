@@ -196,7 +196,14 @@
     .all-pubs { margin-top: 18px; font-size: 0.95rem; }
 
     /* Contact */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .contact-layout { display: grid; grid-template-columns: max-content 1fr; gap: 32px; align-items: start; }
+    .map {
+      border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--glass-edge);
+      box-shadow: 0 2px 12px rgba(17, 24, 39, 0.06);
+      aspect-ratio: 16 / 9; background: rgba(255, 255, 255, 0.5);
+    }
+    .map iframe { display: block; width: 100%; height: 100%; border: 0; }
     .contact-item { display: flex; gap: 12px; align-items: flex-start; }
     .contact-item i { color: var(--v3); margin-top: 5px; width: 18px; text-align: center; }
 
@@ -216,6 +223,8 @@
       .hero h1 { font-size: 2.15rem; }
       .nav-links { display: none; }
       section { padding: 28px 22px; margin: 16px 0; }
+      .contact-layout { grid-template-columns: 1fr; gap: 18px; }
+      .map { aspect-ratio: 4 / 3; }
     }
   </style>
 </head>
@@ -299,18 +308,16 @@
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="glass">
       <h2>Contact</h2>
-      <div class="contact-grid">
-        <div class="contact-item">
-          <i class="fa-solid fa-envelope"></i>
-          <div><a href="mailto:ander.cervantes@deusto.es">ander.cervantes@deusto.es</a></div>
-        </div>
+      <div class="contact-layout">
         <div class="contact-item">
           <i class="fa-solid fa-building-columns"></i>
-          <div>Department of Physiotherapy<br>Faculty of Health Sciences, University of Deusto<br>Donostia-San Sebastián · Office A102 (Antxieta)</div>
+          <div>Faculty of Health Sciences, University of Deusto<br>Donostia-San Sebastián</div>
         </div>
-        <div class="contact-item">
-          <i class="ai ai-orcid"></i>
-          <div><a id="orcid-link-3" href="#" target="_blank" rel="noopener"></a></div>
+        <div class="map">
+          <iframe
+            src="https://www.google.com/maps?q=Universidad+de+Deusto,+Calle+Mundaiz+50,+20012+Donostia-San+Sebasti%C3%A1n&output=embed"
+            title="University of Deusto, Calle Mundaiz 50, Donostia-San Sebastián"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -333,10 +340,9 @@
     /* ================================== */
 
     const orcidUrl = "https://orcid.org/" + ORCID_ID;
-    ["orcid-link", "orcid-link-2", "orcid-link-3"].forEach(id => {
+    ["orcid-link", "orcid-link-2"].forEach(id => {
       const a = document.getElementById(id);
       a.href = orcidUrl;
-      if (id === "orcid-link-3") a.textContent = ORCID_ID;
     });
     document.getElementById("year").textContent = new Date().getFullYear();
 
