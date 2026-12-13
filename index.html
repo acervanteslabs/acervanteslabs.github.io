@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("lang"),n=(navigator.languages||[navigator.language||""]).join(",").toLowerCase(),l=q==="es"||q==="en"?q:(s==="es"||s==="en"?s:(/(^|,)(es|eu|ca|gl)/.test(n)?"es":"en"));document.documentElement.lang=l;}catch(e){}})();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -33,9 +33,13 @@
     <div class="nav-inner glass">
       <a href="#" class="brand">Ander Cervantes-Benítez</a>
       <div class="nav-links">
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#contact">Contact</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#publications" data-i18n="nav.publications">Publications</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="es" aria-pressed="false" title="Español">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
       </div>
     </div>
   </nav>
@@ -47,13 +51,13 @@
       <div class="photo-ring">
         <picture>
           <source srcset="foto.webp" type="image/webp">
-          <img class="photo" src="foto.jpg" width="230" height="230" alt="Photo of Ander Cervantes-Benítez">
+          <img class="photo" src="foto.jpg" width="230" height="230" alt="Photo of Ander Cervantes-Benítez" data-i18n-alt="photo.alt">
         </picture>
       </div>
       <div>
         <h1>Ander <span class="nowrap">Cervantes-Benítez</span></h1>
-        <p class="role"><strong>Lecturer &amp; Researcher</strong> · Physical Therapy Department · University of Deusto</p>
-        <p class="bio">
+        <p class="role" data-i18n="hero.role"><strong>Lecturer &amp; Researcher</strong> · Physical Therapy Department · University of Deusto</p>
+        <p class="bio" data-i18n="hero.bio">
           I am a full-time lecturer and researcher in the Physical Therapy Department at the Faculty of Health Sciences,
           University of Deusto, and a member of the <a href="https://portalinvestigacion.deusto.es/grupos/62975/detalle" target="_blank" rel="noopener"><strong>Deusto Physical TherapIker</strong></a> research team.
         </p>
@@ -80,39 +84,39 @@
 
     <!-- ===== RESEARCH ===== -->
     <section id="research" class="glass">
-      <h2>Research interests</h2>
-      <p class="lead">My research focuses on chronic neck pain and on how the brain processes pain, using neuroimaging and neurophysiological techniques to better understand this condition and to inform physiotherapy treatment.</p>
+      <h2 data-i18n="research.title">Research interests</h2>
+      <p class="lead" data-i18n="research.lead">My research focuses on chronic neck pain and on how the brain processes pain, using neuroimaging and neurophysiological techniques to better understand this condition and to inform physiotherapy treatment.</p>
       <div class="cards">
         <div class="card">
           <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="np-skin" cx="45%" cy="28%" r="80%"><stop offset="0" stop-color="#f3f4f5"/><stop offset="1" stop-color="#bfc3c7"/></radialGradient></defs><ellipse cx="7.95" cy="8.1" rx=".8" ry="1.3" fill="#cfd2d5"/><ellipse cx="16.05" cy="8.1" rx=".8" ry="1.3" fill="#cfd2d5"/><path fill="url(#np-skin)" d="M12 2.2 C14.4 2.2 16 4.2 16 7 C16 9 15.4 10.5 14.7 11.4 C14.5 12.6 14.7 13.7 15.4 14.5 C16.6 15.6 18.8 16.1 20.4 16.9 C22.2 17.8 23 20 23 24 H1 C1 20 1.8 17.8 3.6 16.9 C5.2 16.1 7.4 15.6 8.6 14.5 C9.3 13.7 9.5 12.6 9.3 11.4 C8.6 10.5 8 9 8 7 C8 4.2 9.6 2.2 12 2.2 Z"/></svg>
-          <h3>Neck pain</h3>
-          <p>Assessment and physiotherapy management of people with chronic neck pain, and the mechanisms behind its persistence.</p>
+          <h3 data-i18n="research.neck.title">Neck pain</h3>
+          <p data-i18n="research.neck.text">Assessment and physiotherapy management of people with chronic neck pain, and the mechanisms behind its persistence.</p>
         </div>
         <div class="card">
           <i class="fa-solid fa-brain"></i>
           <h3>EEG &amp; fNIRS</h3>
-          <p>Electroencephalography and functional near-infrared spectroscopy to study brain activity related to pain and its response to treatment.</p>
+          <p data-i18n="research.eeg.text">Electroencephalography and functional near-infrared spectroscopy to study brain activity related to pain and its response to treatment.</p>
         </div>
       </div>
     </section>
 
     <!-- ===== PUBLICATIONS (loaded automatically from ORCID) ===== -->
     <section id="publications" class="glass">
-      <h2>Latest publications</h2>
-      <p class="pub-source"><i class="ai ai-orcid"></i> Updated automatically from my ORCID record</p>
+      <h2 data-i18n="pubs.title">Latest publications</h2>
+      <p class="pub-source"><i class="ai ai-orcid"></i> <span data-i18n="pubs.source">Updated automatically from my ORCID record</span></p>
       <div id="pub-list">
-        <p class="pub-status">Loading publications…</p>
+        <p class="pub-status" data-i18n="pubs.loading">Loading publications…</p>
       </div>
       <p class="all-pubs">
-        Full list on
-        <a id="orcid-link-2" href="#" target="_blank" rel="noopener">ORCID</a> and
+        <span data-i18n="pubs.full">Full list on</span>
+        <a id="orcid-link-2" href="#" target="_blank" rel="noopener">ORCID</a> <span data-i18n="pubs.and">and</span>
         <a href="https://scholar.google.es/citations?user=Dm1CNxoAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.
       </p>
     </section>
 
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="glass">
-      <h2>Contact</h2>
+      <h2 data-i18n="contact.title">Contact</h2>
       <div class="contact-grid">
         <div class="contact-item">
           <i class="fa-solid fa-envelope"></i>
@@ -121,9 +125,9 @@
         <div class="contact-item">
           <i class="fa-solid fa-building-columns"></i>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Universidad+de+Deusto,+Calle+Mundaiz+50,+20012+Donostia-San+Sebasti%C3%A1n"
-             target="_blank" rel="noopener" title="Open in Google Maps">
-            Faculty of Health Sciences, University of Deusto<br>Donostia-San Sebastián
-            <span class="map-hint"><i class="fa-solid fa-location-dot"></i> View on Google Maps</span>
+             target="_blank" rel="noopener" title="Open in Google Maps" data-i18n-title="contact.mapTitle">
+            <span data-i18n="contact.address">Faculty of Health Sciences, University of Deusto<br>Donostia-San Sebastián</span>
+            <span class="map-hint"><i class="fa-solid fa-location-dot"></i> <span data-i18n="contact.mapHint">View on Google Maps</span></span>
           </a>
         </div>
       </div>
@@ -132,7 +136,7 @@
 
   <footer>
     <span>© <span id="year"></span> Ander Cervantes-Benítez</span>
-    <span>Publications sourced from ORCID</span>
+    <span data-i18n="footer.source">Publications sourced from ORCID</span>
   </footer>
 
   <script src="script.js" defer></script>

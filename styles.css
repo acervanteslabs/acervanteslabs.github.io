@@ -68,6 +68,20 @@ nav {
 }
 .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.7); text-decoration: none; }
 
+/* Language switch (ES / EN) */
+.lang-switch {
+  display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55); border: 1px solid var(--glass-edge);
+}
+.lang-switch button {
+  font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: .04em;
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 5px 11px; border-radius: 999px; transition: background .15s, color .15s;
+}
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button[aria-pressed="true"] { background: var(--v1); color: #fff; }
+.nav-inner .nav-links { margin-left: auto; }
+
 main { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
 /* Hero / profile */
