@@ -223,7 +223,6 @@ section h2::after {
 a.tag.type:hover { color: var(--v1); background: rgba(17, 17, 17, 0.12); }
 a.tag:hover { color: #17696a; text-decoration: none; background: rgba(33, 145, 140, 0.2); }
 .pub-status { color: var(--muted); font-style: italic; padding: 14px 0; }
-.all-pubs { margin-top: 18px; font-size: 0.95rem; }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, max-content)); gap: 20px 56px; }

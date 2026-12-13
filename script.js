@@ -26,8 +26,6 @@ const I18N = {
     "pubs.title": "Latest publications",
     "pubs.source": "Updated automatically from my ORCID record",
     "pubs.loading": "Loading publications…",
-    "pubs.full": "Full list on",
-    "pubs.and": "and",
     "pubs.none": "No publications found on ORCID yet.",
     "pubs.error": "Publications could not be loaded right now. Please see my",
     "pubs.errorLink": "ORCID profile",
@@ -62,8 +60,6 @@ const I18N = {
     "pubs.title": "Últimas publicaciones",
     "pubs.source": "Actualizado automáticamente desde mi registro de ORCID",
     "pubs.loading": "Cargando publicaciones…",
-    "pubs.full": "Lista completa en",
-    "pubs.and": "y",
     "pubs.none": "Todavía no hay publicaciones en ORCID.",
     "pubs.error": "No se han podido cargar las publicaciones en este momento. Puedes consultarlas en mi",
     "pubs.errorLink": "perfil de ORCID",
@@ -161,7 +157,7 @@ reveal(document.querySelectorAll(".cards .card"));
 reveal(document.querySelectorAll(".contact-item"));
 
 const orcidUrl = "https://orcid.org/" + ORCID_ID;
-["orcid-link", "orcid-link-2"].forEach(id => {
+["orcid-link"].forEach(id => {
   const a = document.getElementById(id);
   a.href = orcidUrl;
 });
