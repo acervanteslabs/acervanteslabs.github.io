@@ -146,7 +146,16 @@ function pubmedLink(summary) {
   if (doi && PUBMED_LINKS[doi]) return PUBMED_LINKS[doi];
   const ids = summary["external-ids"]?.["external-id"] || [];
   const pmid = ids.find(x => x["external-id-type"] === "pmid");
-  return pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + pmid["external-id-value"].trim() + "/" : "";
+  const id = pmid ? pmid["external-id-value"].trim() : "";
+  return /^\d+$/.test(id) ? "https://pubmed.ncbi.nlm.nih.gov/" + id + "/" : "";
+}
+
+// Only http(s) links are allowed (blocks "javascript:" and other schemes from external data)
+function safeUrl(u) {
+  try {
+    const url = new URL(String(u || "").trim());
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch (e) { return ""; }
 }
 
 function workLink(summary) {
@@ -154,11 +163,13 @@ function workLink(summary) {
   const doi = ids.find(x => x["external-id-type"] === "doi");
   if (doi) {
     const value = doi["external-id-value"].replace(/^https?:\/\/(dx\.)?doi\.org\//i, "");
-    return { label: "DOI", url: "https://doi.org/" + value };
+    return { label: "DOI", url: "https://doi.org/" + encodeURI(value.trim()) };
   }
   const withUrl = ids.find(x => x["external-id-url"]?.value);
-  if (withUrl) return { label: "Link", url: withUrl["external-id-url"].value };
-  if (summary.url?.value) return { label: "Link", url: summary.url.value };
+  const extUrl = withUrl && safeUrl(withUrl["external-id-url"].value);
+  if (extUrl) return { label: "Link", url: extUrl };
+  const ownUrl = safeUrl(summary.url?.value);
+  if (ownUrl) return { label: "Link", url: ownUrl };
   return null;
 }
 

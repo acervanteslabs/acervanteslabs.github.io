@@ -1,0 +1,4 @@
+Academicons 1.9.1 — https://jpswalsh.github.io/academicons/
+Font: SIL Open Font License 1.1 (https://openfontlicense.org)
+CSS: MIT License
+Copied unmodified from the npm package "academicons@1.9.1".
