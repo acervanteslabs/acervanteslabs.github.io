@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
 
   <script>document.documentElement.classList.add("js");(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("lang"),n=(navigator.languages||[navigator.language||""]).join(",").toLowerCase(),l=q==="es"||q==="en"?q:(s==="es"||s==="en"?s:(/(^|,)(es|eu|ca|gl)/.test(n)?"es":"en"));document.documentElement.lang=l;}catch(e){}})();</script>
-  <link rel="stylesheet" href="styles.css?v=202612131222">
+  <link rel="stylesheet" href="styles.css?v=202612131708">
 </head>
 <body>
 
@@ -83,6 +83,40 @@
         </div>
       </div>
     </header>
+
+    <!-- ===== ONGOING STUDIES (Spanish version only) =====
+         To add a study: copy one <li class="study"> block, change the image, texts and form link. -->
+    <section id="estudios" class="glass" lang="es" data-only-lang="es" aria-labelledby="estudios-title">
+      <div class="studies-head">
+        <div>
+          <h2 id="estudios-title">Participa en nuestros estudios</h2>
+          <p class="studies-sub">Estudios en marcha en la Universidad de Deusto (Donostia-San Sebastián). Pulsa en un estudio para inscribirte.</p>
+        </div>
+        <div class="studies-nav" hidden>
+          <button type="button" class="studies-btn prev" aria-label="Estudio anterior"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="studies-btn next" aria-label="Estudio siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <ul class="studies-track">
+        <li class="study">
+          <a href="https://forms.gle/AoQNyCu7ZbLctFSDA" target="_blank" rel="noopener">
+            <picture>
+              <source srcset="img/studies/estudio-personas-sanas.webp" type="image/webp">
+              <img src="img/studies/estudio-personas-sanas.jpg" width="1280" height="422" loading="lazy"
+                   alt="Buscamos personas sanas para participar en un estudio sobre dolor">
+            </picture>
+            <div class="study-info">
+              <div>
+                <h3>Estudio sobre dolor en personas sanas</h3>
+                <p>Buscamos personas sanas, sin dolor, que quieran participar.</p>
+              </div>
+              <span class="study-cta">Inscribirme <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </li>
+      </ul>
+      <div class="studies-dots" hidden></div>
+    </section>
 
     <!-- ===== RESEARCH ===== -->
     <section id="research" class="glass">
@@ -141,6 +175,6 @@
     <span data-i18n="footer.source">Publications sourced from ORCID</span>
   </footer>
 
-  <script src="script.js?v=202612131222" defer></script>
+  <script src="script.js?v=202612131708" defer></script>
 </body>
 </html>

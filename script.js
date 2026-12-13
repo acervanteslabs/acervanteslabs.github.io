@@ -103,6 +103,43 @@ function applyLanguage(newLang, remember) {
 document.querySelectorAll(".lang-switch button").forEach(b =>
   b.addEventListener("click", () => applyLanguage(b.dataset.lang, true)));
 
+/* ============ ONGOING STUDIES CAROUSEL ============ */
+(function () {
+  const track = document.querySelector(".studies-track");
+  if (!track) return;
+  const slides = [...track.querySelectorAll(".study")];
+  if (slides.length < 2) return;  // one study: no arrows or dots needed
+  track.classList.add("multi");
+  const section = track.closest("section");
+  const nav = section.querySelector(".studies-nav");
+  const dotsBox = section.querySelector(".studies-dots");
+  const prev = section.querySelector(".studies-btn.prev");
+  const next = section.querySelector(".studies-btn.next");
+  nav.hidden = false; dotsBox.hidden = false;
+  const dots = slides.map((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "Estudio " + (i + 1));
+    b.addEventListener("click", () => go(i));
+    dotsBox.appendChild(b); return b;
+  });
+  const current = () => {
+    const x = track.scrollLeft;
+    let best = 0, dist = Infinity;
+    slides.forEach((s, i) => { const d = Math.abs(s.offsetLeft - track.offsetLeft - x); if (d < dist) { dist = d; best = i; } });
+    return best;
+  };
+  const go = i => track.scrollTo({ left: slides[Math.max(0, Math.min(i, slides.length - 1))].offsetLeft - track.offsetLeft });
+  const update = () => {
+    const i = current();
+    dots.forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  };
+  prev.addEventListener("click", () => go(current() - 1));
+  next.addEventListener("click", () => go(current() + 1));
+  track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  update();
+})();
+
 /* Scroll reveal (only animates on phones; see CSS) */
 const revealObserver = "IntersectionObserver" in window
   ? new IntersectionObserver(entries => {
