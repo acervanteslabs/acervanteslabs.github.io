@@ -267,7 +267,7 @@ footer {
 }
 
 /* ===== Ongoing studies carousel (Spanish only) ===== */
-html[lang="en"] [data-only-lang="es"] { display: none; }
+html[lang="en"] [data-hide-lang="en"] { display: none; }
 .studies-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
 .studies-head h2 { margin-bottom: 8px; }
 .studies-sub { color: var(--muted); font-size: 0.95rem; }
@@ -321,4 +321,15 @@ html[lang="en"] [data-only-lang="es"] { display: none; }
   .studies-track.multi .study { flex-basis: 90%; }
   .study-info { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px 16px; }
   .study-cta { align-self: stretch; justify-content: center; }
+}
+
+/* Mobile: keep the name on one line next to the ES / EU / EN switch */
+.brand { white-space: nowrap; }
+@media (max-width: 720px) {
+  .nav-inner { padding: 10px 14px 10px 18px; gap: 10px; }
+  .brand { font-size: min(0.98rem, 3.75vw); }
+  .lang-switch button { padding: 5px 9px; }
+}
+@media (max-width: 350px) {
+  .lang-switch button { padding: 4px 7px; font-size: 0.75rem; }
 }

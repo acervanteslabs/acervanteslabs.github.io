@@ -72,24 +72,86 @@ const I18N = {
     "contact.mapHint": "Ver en Google Maps",
     "contact.mapTitle": "Abrir en Google Maps",
     "footer.source": "Publicaciones obtenidas de ORCID",
+    "studies.title": "Participa en nuestros estudios",
+    "studies.sub": "Estudios en marcha en la Universidad de Deusto (Donostia-San Sebastián). Pulsa en un estudio para inscribirte.",
+    "studies.prev": "Estudio anterior",
+    "studies.next": "Estudio siguiente",
+    "studies.dot": "Estudio",
+    "studies.cta": "Inscribirme",
+    "study1.title": "Estudio sobre dolor en personas sanas",
+    "study1.text": "Buscamos personas sanas, sin dolor, que quieran participar.",
+    "study1.alt": "Buscamos personas sanas para participar en un estudio sobre dolor",
+    "study2.title": "Dolor cervical y realidad virtual",
+    "study2.text": "Buscamos personas con dolor cervical para un estudio con realidad virtual.",
+    "study2.alt": "Buscamos personas con dolor cervical para participar en un estudio con realidad virtual",
     "types": {
       "journal-article": "Artículo", "conference-paper": "Congreso", "book-chapter": "Capítulo de libro",
       "book": "Libro", "preprint": "Preprint", "dissertation-thesis": "Tesis",
       "report": "Informe", "data-set": "Datos", "software": "Software"
     }
+  },
+  eu: {
+    "doc.title": "Ander Cervantes-Benítez · Fisioterapia ikertzailea",
+    "nav.research": "Ikerketa",
+    "nav.publications": "Argitalpenak",
+    "nav.contact": "Harremana",
+    "photo.alt": "Ander Cervantes-Benítezen argazkia",
+    "hero.role": "<strong>Irakasle eta ikertzailea</strong> · Fisioterapia Saila · Deustuko Unibertsitatea",
+    "hero.bio": 'Deustuko Unibertsitateko Osasun Zientzien Fakultateko Fisioterapia Saileko irakasle eta ikertzailea naiz, lanaldi osoz, eta <a href="https://portalinvestigacion.deusto.es/grupos/62975/detalle" target="_blank" rel="noopener"><strong>Deusto Physical TherapIker</strong></a> ikerketa-taldeko kidea.',
+    "research.title": "Ikerketa-ildoak",
+    "research.lead": "Nire ikerketa lepoko min kronikoan eta garunak mina nola prozesatzen duen aztertzean oinarritzen da. Neuroirudi- eta neurofisiologia-teknikak erabiltzen ditut egoera hau hobeto ulertzeko eta fisioterapia-tratamendua bideratzeko.",
+    "research.neck.title": "Lepoko mina",
+    "research.neck.text": "Lepoko min kronikoa duten pertsonen balorazioa eta fisioterapia-tratamendua, eta minaren iraupenaren atzean dauden mekanismoak.",
+    "research.eeg.text": "Elektroentzefalografia eta infragorri hurbileko espektroskopia funtzionala, minarekin lotutako garun-jarduera eta tratamenduarekiko erantzuna aztertzeko.",
+    "pubs.title": "Azken argitalpenak",
+    "pubs.source": "ORCID erregistrotik automatikoki eguneratua",
+    "pubs.loading": "Argitalpenak kargatzen…",
+    "pubs.none": "Oraindik ez dago argitalpenik ORCIDen.",
+    "pubs.error": "Ezin izan dira argitalpenak kargatu une honetan. Kontsultatu nire",
+    "pubs.errorLink": "ORCID profila",
+    "pubs.undated": "Datarik gabe",
+    "pubs.pubmed": "Ikusi PubMed-en",
+    "pubs.doi": "Ireki DOIa",
+    "pubs.link": "Ireki esteka",
+    "contact.title": "Harremana",
+    "contact.address": "Osasun Zientzien Fakultatea, Deustuko Unibertsitatea<br>Donostia-San Sebastián",
+    "contact.mapHint": "Ikusi Google Maps-en",
+    "contact.mapTitle": "Ireki Google Maps-en",
+    "footer.source": "Argitalpenak ORCIDetik hartuak",
+    "studies.title": "Parte hartu gure ikerketetan",
+    "studies.sub": "Deustuko Unibertsitatean (Donostia-San Sebastián) martxan dauden ikerketak. Sakatu ikerketa batean izena emateko.",
+    "studies.prev": "Aurreko ikerketa",
+    "studies.next": "Hurrengo ikerketa",
+    "studies.dot": "Ikerketa",
+    "studies.cta": "Izena eman",
+    "study1.title": "Minari buruzko ikerketa pertsona osasuntsuekin",
+    "study1.text": "Parte hartu nahi duten pertsona osasuntsuak, minik gabeak, bilatzen ari gara.",
+    "study1.alt": "Pertsona osasuntsuak bilatzen ari gara minari buruzko ikerketa batean parte hartzeko",
+    "study2.title": "Lepoko mina eta errealitate birtuala",
+    "study2.text": "Lepoko mina duten pertsonak bilatzen ari gara errealitate birtualeko ikerketa baterako.",
+    "study2.alt": "Lepoko mina duten pertsonak bilatzen ari gara errealitate birtualeko ikerketa batean parte hartzeko",
+    "types": {
+      "journal-article": "Artikulua", "conference-paper": "Biltzarra", "book-chapter": "Liburu-kapitulua",
+      "book": "Liburua", "preprint": "Preprinta", "dissertation-thesis": "Tesia",
+      "report": "Txostena", "data-set": "Datuak", "software": "Softwarea"
+    }
   }
 };
 
-let lang = document.documentElement.lang === "es" ? "es" : "en";
-const t = key => I18N[lang][key] ?? I18N.en[key] ?? "";
+const LANGS = ["es", "eu", "en"];
+let lang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : "en";
+// Fallback order: chosen language → Spanish → English
+const t = key => I18N[lang][key] ?? I18N.es[key] ?? I18N.en[key] ?? "";
 
 function applyLanguage(newLang, remember) {
-  lang = newLang === "es" ? "es" : "en";
+  lang = LANGS.includes(newLang) ? newLang : "en";
   document.documentElement.lang = lang;
   document.title = t("doc.title");
   document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });
   document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  document.querySelectorAll(".studies-dots button").forEach((b, i) => b.setAttribute("aria-label", t("studies.dot") + " " + (i + 1)));
   document.querySelectorAll(".lang-switch button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   if (remember) { try { localStorage.setItem("lang", lang); } catch (e) {} }
@@ -114,7 +176,7 @@ document.querySelectorAll(".lang-switch button").forEach(b =>
   nav.hidden = false; dotsBox.hidden = false;
   const dots = slides.map((_, i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.setAttribute("aria-label", "Estudio " + (i + 1));
+    b.type = "button"; b.setAttribute("aria-label", t("studies.dot") + " " + (i + 1));
     b.addEventListener("click", () => go(i));
     dotsBox.appendChild(b); return b;
   });

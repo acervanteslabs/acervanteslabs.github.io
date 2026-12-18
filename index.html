@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light only">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-de0rm0Z9jAMNJbv4GO4d2UZNVqQ4KdCLuGn/VjQnpsM='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://pub.orcid.org; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3jTO6wlkWXKZbAzFUqw9yU/Y9vtF2PcYXQQZxkOycoU='; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://pub.orcid.org; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Ander Cervantes-Benítez · Physiotherapy Researcher</title>
   <meta name="description" content="Academic homepage of Ander Cervantes-Benítez: research, publications and contact.">
@@ -26,8 +26,8 @@
   <link rel="stylesheet" href="vendor/academicons/css/academicons.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
 
-  <script>document.documentElement.classList.add("js");(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("lang"),n=(navigator.languages||[navigator.language||""]).join(",").toLowerCase(),l=q==="es"||q==="en"?q:(s==="es"||s==="en"?s:(/(^|,)(es|eu|ca|gl)/.test(n)?"es":"en"));document.documentElement.lang=l;}catch(e){}})();</script>
-  <link rel="stylesheet" href="styles.css?v=202612132116">
+  <script>document.documentElement.classList.add("js");(function(){try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("lang"),n=(navigator.languages||[navigator.language||""]).join(",").toLowerCase(),L=["es","eu","en"],l=L.indexOf(q)>-1?q:(L.indexOf(s)>-1?s:(/(^|,)eu/.test(n)?"eu":(/(^|,)(es|ca|gl)/.test(n)?"es":"en")));document.documentElement.lang=l;}catch(e){}})();</script>
+  <link rel="stylesheet" href="styles.css?v=202612182002">
 </head>
 <body>
 
@@ -39,8 +39,9 @@
         <a href="#publications" data-i18n="nav.publications">Publications</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+      <div class="lang-switch" role="group" aria-label="Language / Idioma / Hizkuntza">
         <button type="button" data-lang="es" aria-pressed="false" title="Español">ES</button>
+        <button type="button" data-lang="eu" aria-pressed="false" title="Euskara">EU</button>
         <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
       </div>
     </div>
@@ -84,17 +85,17 @@
       </div>
     </header>
 
-    <!-- ===== ONGOING STUDIES (Spanish version only) =====
+    <!-- ===== ONGOING STUDIES (Spanish and Basque versions only; texts in script.js, keys "studies.*" / "study1.*" / "study2.*") =====
          To add a study: copy one <li class="study"> block, change the image, texts and form link. -->
-    <section id="estudios" class="glass" lang="es" data-only-lang="es" aria-labelledby="estudios-title">
+    <section id="estudios" class="glass" data-hide-lang="en" aria-labelledby="estudios-title">
       <div class="studies-head">
         <div>
-          <h2 id="estudios-title">Participa en nuestros estudios</h2>
-          <p class="studies-sub">Estudios en marcha en la Universidad de Deusto (Donostia-San Sebastián). Pulsa en un estudio para inscribirte.</p>
+          <h2 id="estudios-title" data-i18n="studies.title">Participa en nuestros estudios</h2>
+          <p class="studies-sub" data-i18n="studies.sub">Estudios en marcha en la Universidad de Deusto (Donostia-San Sebastián). Pulsa en un estudio para inscribirte.</p>
         </div>
         <div class="studies-nav" hidden>
-          <button type="button" class="studies-btn prev" aria-label="Estudio anterior"><i class="fa-solid fa-chevron-left"></i></button>
-          <button type="button" class="studies-btn next" aria-label="Estudio siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" class="studies-btn prev" aria-label="Estudio anterior" data-i18n-aria="studies.prev"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="studies-btn next" aria-label="Estudio siguiente" data-i18n-aria="studies.next"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
       </div>
       <ul class="studies-track">
@@ -103,14 +104,14 @@
             <picture>
               <source srcset="img/studies/estudio-personas-sanas.webp" type="image/webp">
               <img src="img/studies/estudio-personas-sanas.jpg" width="1280" height="422" loading="lazy"
-                   alt="Buscamos personas sanas para participar en un estudio sobre dolor">
+                   alt="Buscamos personas sanas para participar en un estudio sobre dolor" data-i18n-alt="study1.alt">
             </picture>
             <div class="study-info">
               <div>
-                <h3>Estudio sobre dolor en personas sanas</h3>
-                <p>Buscamos personas sanas, sin dolor, que quieran participar.</p>
+                <h3 data-i18n="study1.title">Estudio sobre dolor en personas sanas</h3>
+                <p data-i18n="study1.text">Buscamos personas sanas, sin dolor, que quieran participar.</p>
               </div>
-              <span class="study-cta">Inscribirme <i class="fa-solid fa-arrow-right"></i></span>
+              <span class="study-cta"><span data-i18n="studies.cta">Inscribirme</span> <i class="fa-solid fa-arrow-right"></i></span>
             </div>
           </a>
         </li>
@@ -119,14 +120,14 @@
             <picture>
               <source srcset="img/studies/estudio-dolor-cervical-rv-v2.webp" type="image/webp">
               <img src="img/studies/estudio-dolor-cervical-rv-v2.jpg" width="1280" height="422" loading="lazy"
-                   alt="Buscamos personas con dolor cervical para participar en un estudio con realidad virtual">
+                   alt="Buscamos personas con dolor cervical para participar en un estudio con realidad virtual" data-i18n-alt="study2.alt">
             </picture>
             <div class="study-info">
               <div>
-                <h3>Dolor cervical y realidad virtual</h3>
-                <p>Buscamos personas con dolor cervical para un estudio con realidad virtual.</p>
+                <h3 data-i18n="study2.title">Dolor cervical y realidad virtual</h3>
+                <p data-i18n="study2.text">Buscamos personas con dolor cervical para un estudio con realidad virtual.</p>
               </div>
-              <span class="study-cta">Inscribirme <i class="fa-solid fa-arrow-right"></i></span>
+              <span class="study-cta"><span data-i18n="studies.cta">Inscribirme</span> <i class="fa-solid fa-arrow-right"></i></span>
             </div>
           </a>
         </li>
@@ -186,6 +187,6 @@
     <span data-i18n="footer.source">Publications sourced from ORCID</span>
   </footer>
 
-  <script src="script.js?v=202612132116" defer></script>
+  <script src="script.js?v=202612182001" defer></script>
 </body>
 </html>
