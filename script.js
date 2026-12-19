@@ -38,6 +38,7 @@ const I18N = {
     "contact.mapHint": "View on Google Maps",
     "contact.mapTitle": "Open in Google Maps",
     "footer.source": "Publications sourced from ORCID",
+    "footer.stats": "Anonymous, cookie-free visit statistics",
     "types": {
       "journal-article": "Article", "conference-paper": "Conference", "book-chapter": "Book chapter",
       "book": "Book", "preprint": "Preprint", "dissertation-thesis": "Thesis",
@@ -72,6 +73,7 @@ const I18N = {
     "contact.mapHint": "Ver en Google Maps",
     "contact.mapTitle": "Abrir en Google Maps",
     "footer.source": "Publicaciones obtenidas de ORCID",
+    "footer.stats": "Estadísticas de visitas anónimas, sin cookies",
     "studies.title": "Participa en nuestros estudios",
     "studies.sub": "Estudios en marcha en la Universidad de Deusto (Donostia-San Sebastián). Pulsa en un estudio para inscribirte.",
     "studies.prev": "Estudio anterior",
@@ -118,6 +120,7 @@ const I18N = {
     "contact.mapHint": "Ikusi Google Maps-en",
     "contact.mapTitle": "Ireki Google Maps-en",
     "footer.source": "Argitalpenak ORCIDetik hartuak",
+    "footer.stats": "Bisiten estatistika anonimoak, cookierik gabe",
     "studies.title": "Parte hartu gure ikerketetan",
     "studies.sub": "Deustuko Unibertsitatean (Donostia-San Sebastián) martxan dauden ikerketak. Sakatu ikerketa batean izena emateko.",
     "studies.prev": "Aurreko ikerketa",
